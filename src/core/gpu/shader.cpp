@@ -1,5 +1,6 @@
 #include "core/gpu/shader.h"
 
+#include <cstdio>
 #include <fstream>
 #include <iostream>
 
@@ -98,7 +99,7 @@ void Shader::GetUniforms()
 
     // Textures
     for (int i = 0; i < MAX_2D_TEXTURES; i++) {
-        sprintf(buffer, "u_texture_%d", i);
+        std::snprintf(buffer, sizeof(buffer), "u_texture_%d", i);
         loc_textures[i]     = GetUniformLocation(buffer);
     }
 
@@ -201,8 +202,8 @@ unsigned int Shader::CreateShader(const std::string &shaderFile, GLenum shaderTy
     std::ifstream file(shaderFile.c_str(), std::ios::in);
 
     if (!file.good()) {
-        std::cout << "\tCould not open file: " << shaderFile << std::endl;
-        std::terminate();
+        std::cerr << "\tCould not open file: " << shaderFile << std::endl;
+        return 0;
     }
 
     std::cout << "\tFILE = " << shaderFile;

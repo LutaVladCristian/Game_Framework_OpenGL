@@ -18,6 +18,30 @@ SimpleScene::SimpleScene()
 
 SimpleScene::~SimpleScene()
 {
+    for (auto &entry : meshes) {
+        delete entry.second;
+    }
+    meshes.clear();
+
+    for (auto &entry : shaders) {
+        delete entry.second;
+    }
+    shaders.clear();
+
+    delete xozPlane;
+    xozPlane = nullptr;
+
+    delete simpleLine;
+    simpleLine = nullptr;
+
+    delete objectModel;
+    objectModel = nullptr;
+
+    delete cameraInput;
+    cameraInput = nullptr;
+
+    delete camera;
+    camera = nullptr;
 }
 
 

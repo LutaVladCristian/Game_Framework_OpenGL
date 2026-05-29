@@ -40,6 +40,11 @@ WindowObject* Engine::GetWindow()
 
 void Engine::Exit()
 {
+    TextureManager::Destroy();
+
+    delete window;
+    window = nullptr;
+
     std::cout << "=====================================================" << std::endl;
     std::cout << "Engine closed. Exit" << std::endl;
     glfwTerminate();

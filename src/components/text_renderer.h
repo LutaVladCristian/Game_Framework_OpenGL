@@ -47,6 +47,7 @@ namespace gfxc
         public:
         // Constructor
         TextRenderer(const std::string &selfDir, GLuint width, GLuint height);
+        ~TextRenderer();
 
         // Pre-compiles a list of characters from the given font
         void Load(std::string font, GLuint fontSize);

@@ -43,6 +43,10 @@ Texture2D::Texture2D()
 
 
 Texture2D::~Texture2D() {
+    if (textureID) {
+        glDeleteTextures(1, &textureID);
+        textureID = 0;
+    }
 }
 
 

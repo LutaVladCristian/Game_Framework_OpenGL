@@ -47,6 +47,28 @@ gfxc::TextRenderer::TextRenderer(const std::string &selfDir, GLuint width, GLuin
 }
 
 
+gfxc::TextRenderer::~TextRenderer()
+{
+    for (auto &entry : Characters) {
+        glDeleteTextures(1, &entry.second.TextureID);
+    }
+    Characters.clear();
+
+    if (VAO) {
+        glDeleteVertexArrays(1, &VAO);
+        VAO = 0;
+    }
+
+    if (VBO) {
+        glDeleteBuffers(1, &VBO);
+        VBO = 0;
+    }
+
+    delete m_textShader;
+    m_textShader = nullptr;
+}
+
+
 void gfxc::TextRenderer::Load(std::string font, GLuint fontSize)
 {
     // First clear the previously loaded Characters
@@ -127,16 +149,19 @@ void gfxc::TextRenderer::Load(std::string font, GLuint fontSize)
 
 void gfxc::TextRenderer::RenderText(std::string text, GLfloat x, GLfloat y, GLfloat scale, glm::vec3 color)
 {
-    // Activate corresponding render state    
-    if (this->m_textShader)
-    {
-        glUseProgram(this->m_textShader->program);
-        CheckOpenGLError();
+    if (!this->m_textShader || !this->VAO || !this->VBO) {
+        return;
     }
 
-    // TODO(developer): Update this class
+    // Activate corresponding render state    
+    glUseProgram(this->m_textShader->program);
+    CheckOpenGLError();
+
     int loc_text_color = glGetUniformLocation(this->m_textShader->program, "textColor");
-    glUniform3f(loc_text_color, color.r, color.g, color.b);
+    if (loc_text_color >= 0)
+    {
+        glUniform3f(loc_text_color, color.r, color.g, color.b);
+    }
 
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(this->VAO);
@@ -144,7 +169,12 @@ void gfxc::TextRenderer::RenderText(std::string text, GLfloat x, GLfloat y, GLfl
     // Iterate through all characters
     for (auto c = text.cbegin(); c != text.cend(); c++)
     {
-        Character ch = Characters[*c];
+        auto characterIt = Characters.find(*c);
+        if (characterIt == Characters.end()) {
+            continue;
+        }
+
+        Character ch = characterIt->second;
 
         GLfloat xpos = x + ch.Bearing.x * scale;
         GLfloat ypos = y + (this->Characters['H'].Bearing.y - ch.Bearing.y) * scale;

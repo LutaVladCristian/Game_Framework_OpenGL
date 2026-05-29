@@ -215,6 +215,13 @@ Maze_Runner_3D::Maze_Runner_3D()
 
 Maze_Runner_3D::~Maze_Runner_3D()
 {
+    for (auto &entry : mapTextures) {
+        delete entry.second;
+    }
+    mapTextures.clear();
+
+    delete camera;
+    camera = nullptr;
 }
 
 

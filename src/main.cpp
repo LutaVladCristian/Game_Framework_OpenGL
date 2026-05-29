@@ -5,7 +5,7 @@
 #include "components/simple_scene.h"
 
 #if defined(WITH_GAME_ENGINE)
-#   include "game_engine/game_list.h"
+#include "game_engine/game_list.h"
 #endif
 
 
@@ -35,11 +35,16 @@ int main(int argc, char **argv)
     // Init the Engine and create a new window with the defined properties
     (void)Engine::Init(wp);
 
-    // Create a new 3D world and start running it
-    World *world = new m1::Maze_Runner_3D();
+    // Create a new world and start running it
+#if defined(WITH_GAME_ENGINE)
+    World *world = new m1::Gunner_2D();
+#else
+    World *world = new gfxc::SimpleScene();
+#endif
 
     world->Init();
     world->Run();
+    delete world;
 
     // Signals to the Engine to release the OpenGL context
     Engine::Exit();
