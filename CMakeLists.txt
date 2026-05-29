@@ -42,6 +42,7 @@ endif()
 
 
 # Set options
+option(WITH_GAME_ENGINE "Enable the Maze Runner game engine" ON)
 option(WITH_LAB_M1 "With module 1 labs" ON)
 option(WITH_LAB_M2 "With module 2 labs" OFF)
 option(WITH_LAB_EXTRA "With extra labs" OFF)
@@ -221,6 +222,9 @@ source_group(TREE ${CMAKE_CURRENT_LIST_DIR} FILES
 # Add definitions (specific to this project)
 # Recommended reading: so@a/24470998/5922876, so@a/11437693/5922876
 set(GFXF_CXX_DEFS       LIBGFXC_EXPORTS GLM_FORCE_SILENT_WARNINGS _CRT_SECURE_NO_WARNINGS SOLVED $<$<CONFIG:Debug>:DEBUG>)
+if (WITH_GAME_ENGINE)
+    set(GFXF_CXX_DEFS   ${GFXF_CXX_DEFS} WITH_GAME_ENGINE)
+endif()
 if (WITH_LAB_M1)
     set(GFXF_CXX_DEFS   ${GFXF_CXX_DEFS} WITH_LAB_M1)
 endif()

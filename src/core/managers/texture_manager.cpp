@@ -20,15 +20,15 @@ void TextureManager::Init(const std::string &selfDir)
 }
 
 
-#if 0
-TextureManager::~TextureManager()
+void TextureManager::Destroy()
 {
-    // Delete textures
-    unsigned int size = (unsigned int) vTextures.size();
-    for (unsigned int i=0; i <size; ++i)
-        SAFE_FREE(vTextures[i]);
+    for (auto &texture : vTextures) {
+        delete texture;
+    }
+
+    vTextures.clear();
+    mapTextures.clear();
 }
-#endif
 
 
 Texture2D *TextureManager::LoadTexture(const std::string &path, const char *fileName, const char *key, bool forceLoad, bool cacheInRAM)
@@ -49,7 +49,7 @@ Texture2D *TextureManager::LoadTexture(const std::string &path, const char *file
         if (status == false)
         {
             delete texture;
-            return vTextures[0];
+            return nullptr;
         }
 
         vTextures.push_back(texture);

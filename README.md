@@ -146,6 +146,31 @@ To run a certain lab:
     // etc.
     ```
 
+### Run the Maze Runner game engine
+
+The default build enables the Maze Runner engine. From the project root:
+
+1. Configure the build:
+   ```bash
+   cmake -S . -B build -DWITH_GAME_ENGINE=ON -DWITH_LAB_M1=ON
+   ```
+2. Build the executable:
+   ```bash
+   cmake --build build --parallel 4
+   ```
+3. Run the generated executable:
+   ```bash
+   .\build\Debug\GFXFramework.exe
+   ```
+
+If you prefer the bundled helper script, run:
+
+```bash
+.\build_and_run.bat
+```
+
+To fall back to the simple scene demo instead of the game engine, configure with `-DWITH_GAME_ENGINE=OFF`.
+
 
 ## :book: Documentation
 
